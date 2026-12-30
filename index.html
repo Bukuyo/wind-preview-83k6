@@ -1,41 +1,419 @@
-<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>风电运维知识库 · 网络测试</title><link rel="icon" href="logo.svg">
-<style>
-*{box-sizing:border-box}body{--ink:#102747;--sub:#3c5977;--glass:#ffffffa6;--edge:#ffffffed;--accent:#0564d8;--panel:#edf6ff;background:radial-gradient(ellipse at top right,#7ebdee,transparent 70%),linear-gradient(115deg,#eff8ff,#cce6fb) fixed;color:var(--ink);font:16px/1.5 system-ui,sans-serif;margin:0 auto;width:min(94%,1100px);min-height:100vh;padding:16px 0 36px}
-body.night{--ink:#eef7ff;--sub:#b6cce5;--glass:#152c47ce;--edge:#ffffff31;--accent:#8ecaff;--panel:#122539;background:radial-gradient(ellipse at top right,#174875,#081727 70%) fixed}
-button,input{font:inherit;color:inherit;background:none;border:0;min-width:0}button,summary{cursor:pointer}button:active{transform:scale(.975)}header,section,article button,dialog,form{background:var(--glass);border:1px solid var(--edge);box-shadow:0 9px 26px #14386410,inset 0 1px 1px var(--edge);border-radius:25px}
-header,form,aside,nav{display:flex;align-items:center;gap:10px}header{padding:8px 18px;border-radius:60px;font-size:20px}header b{margin-right:auto}header button{width:40px;height:40px;font-size:23px}small,p{color:var(--sub);font-size:15px}section{margin:18px 0;padding:clamp(22px,5vw,55px);background:linear-gradient(90deg,var(--panel),transparent 95%),url(offshore.webp) 65% center/cover} .night section{background:linear-gradient(90deg,#0a213b,#0b2545aa 55%,#081e3930),url(offshore.webp) 65% center/cover}
-h1{font-size:clamp(23px,4.3vw,46px);margin:8px 0 24px}form{max-width:555px;padding:6px 6px 6px 15px;border-radius:50px;backdrop-filter:blur(20px)}input{flex:1}input::placeholder{color:var(--sub);opacity:.75}form button,nav button{border-radius:30px;padding:8px 20px;background:#006aea;color:white;font-weight:600}
-article{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}article button{position:relative;min-height:165px;text-align:left;padding:23px;display:flex;flex-direction:column;gap:6px;transition:.18s}article button:hover{border-color:var(--accent)}article b{font-size:21px}i{position:absolute;background:url(categories.webp) no-repeat var(--x) center/500% 100%;width:100px;height:100px;right:12px;bottom:5px;filter:drop-shadow(0 6px 7px #174b831c)}
-aside{margin:20px 4px;color:var(--sub);font-size:14px}aside button{margin-left:auto;color:var(--accent);padding:10px 0}aside span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:50%;background:#8295a6}aside span.ok:before{background:#0ab479}
-dialog{width:min(92%,425px);background:var(--panel);padding:24px;color:inherit}dialog::backdrop{background:#071a3966;backdrop-filter:blur(7px)}dialog h2{margin:2px 0 15px}dialog>button{float:right;font-size:23px}output{display:block;background:#c6e9db;color:#093b36;border:9px solid #233851;border-radius:16px;padding:15px;font:18px/2 monospace;white-space:pre-line}nav{margin-top:14px;justify-content:center}nav button{padding:10px 16px}button[aria-pressed=true]{background:#043d91} [hidden]{display:none}
-@media(max-width:800px){article{grid-template-columns:repeat(2,1fr);gap:12px}header{font-size:17px;padding:5px 10px;gap:6px}header img{width:32px}header small{font-size:12px}section{margin:13px 0;padding:25px 16px}article button{padding:15px;min-height:154px;border-radius:21px}article b{font-size:17px}small{font-size:13px}i{width:76px;height:76px}form{margin-top:36px;gap:2px}form button{padding:8px 14px}aside{margin:9px 4px}h1{text-shadow:0 1px 10px var(--panel)}}
-</style>
-<header><img src="logo.svg" width="41" alt=""><b>风电运维知识库</b><small>网络测试</small><button id="theme" aria-label="切换深浅模式">☾</button></header>
-<section><h1>风电运维技术知识库</h1><form><input aria-label="搜索模块" type="search" placeholder="搜索试用模块"><button>搜索</button></form></section>
-<aside><span id="state" role="status">正在检查连接</span><button id="retry">重新检测</button></aside><article></article><p hidden id="empty">未找到模块，试试“手柄”或“回路”。</p>
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="UTF-8" /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+  /><meta name="robots" content="noindex,nofollow" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>风电运维知识库 · 加密试用</title
+  ><link rel="icon" href="logo.svg" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      --ink: #102747;
+      --sub: #3c5977;
+      --glass: #ffffffa6;
+      --edge: #ffffffed;
+      --accent: #0564d8;
+      --panel: #edf6ff;
+      background:
+        radial-gradient(ellipse at top right, #7ebdee, transparent 70%),
+        linear-gradient(115deg, #eff8ff, #cce6fb) fixed;
+      color: var(--ink);
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+      margin: 0 auto;
+      width: min(94%, 1100px);
+      min-height: 100vh;
+      padding: 16px 0 36px;
+    }
+    body.night {
+      --ink: #eef7ff;
+      --sub: #b6cce5;
+      --glass: #152c47ce;
+      --edge: #ffffff31;
+      --accent: #8ecaff;
+      --panel: #122539;
+      background: radial-gradient(ellipse at top right, #174875, #081727 70%)
+        fixed;
+    }
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      min-width: 0;
+    }
+    button,
+    summary {
+      cursor: pointer;
+    }
+    button:active {
+      transform: scale(0.975);
+    }
+    header,
+    section,
+    article button,
+    dialog,
+    form {
+      background: var(--glass);
+      border: 1px solid var(--edge);
+      box-shadow:
+        0 9px 26px #14386410,
+        inset 0 1px 1px var(--edge);
+      border-radius: 25px;
+    }
+    header,
+    form,
+    aside,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header {
+      padding: 8px 18px;
+      border-radius: 60px;
+      font-size: 20px;
+    }
+    header b {
+      margin-right: auto;
+    }
+    header button {
+      width: 40px;
+      height: 40px;
+      font-size: 23px;
+    }
+    small,
+    p {
+      color: var(--sub);
+      font-size: 15px;
+    }
+    section {
+      margin: 18px 0;
+      padding: clamp(22px, 5vw, 55px);
+      background:
+        linear-gradient(90deg, var(--panel), transparent 95%),
+        url(offshore.webp) 65% center/cover;
+    }
+    .night section {
+      background:
+        linear-gradient(90deg, #0a213b, #0b2545aa 55%, #081e3930),
+        url(offshore.webp) 65% center/cover;
+    }
+    h1 {
+      font-size: clamp(23px, 4.3vw, 46px);
+      margin: 8px 0 24px;
+    }
+    form {
+      max-width: 555px;
+      padding: 6px 6px 6px 15px;
+      border-radius: 50px;
+      backdrop-filter: blur(20px);
+    }
+    input {
+      flex: 1;
+    }
+    input::placeholder {
+      color: var(--sub);
+      opacity: 0.75;
+    }
+    form button,
+    nav button {
+      border-radius: 30px;
+      padding: 8px 20px;
+      background: #006aea;
+      color: white;
+      font-weight: 600;
+    }
+    article {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    article button {
+      position: relative;
+      min-height: 165px;
+      text-align: left;
+      padding: 23px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: 0.18s;
+    }
+    article button:hover {
+      border-color: var(--accent);
+    }
+    article b {
+      font-size: 21px;
+    }
+    i {
+      position: absolute;
+      background: url(categories.webp) no-repeat var(--x) center/500% 100%;
+      width: 100px;
+      height: 100px;
+      right: 12px;
+      bottom: 5px;
+      filter: drop-shadow(0 6px 7px #174b831c);
+    }
+    aside {
+      margin: 20px 4px;
+      color: var(--sub);
+      font-size: 14px;
+    }
+    aside button {
+      margin-left: auto;
+      color: var(--accent);
+      padding: 10px 0;
+    }
+    aside span:before {
+      content: '';
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      margin-right: 7px;
+      border-radius: 50%;
+      background: #8295a6;
+    }
+    aside span.ok:before {
+      background: #0ab479;
+    }
+    dialog {
+      width: min(92%, 425px);
+      background: var(--panel);
+      padding: 24px;
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #071a3966;
+      backdrop-filter: blur(7px);
+    }
+    dialog h2 {
+      margin: 2px 0 15px;
+    }
+    dialog > button {
+      float: right;
+      font-size: 23px;
+    }
+    output {
+      display: block;
+      background: #c6e9db;
+      color: #093b36;
+      border: 9px solid #233851;
+      border-radius: 16px;
+      padding: 15px;
+      font: 18px/2 monospace;
+      white-space: pre-line;
+    }
+    nav {
+      margin-top: 14px;
+      justify-content: center;
+    }
+    nav button {
+      padding: 10px 16px;
+    }
+    button[aria-pressed='true'] {
+      background: #043d91;
+    }
+    [hidden] {
+      display: none;
+    }
+    @media (max-width: 800px) {
+      article {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      header {
+        font-size: 17px;
+        padding: 5px 10px;
+        gap: 6px;
+      }
+      header img {
+        width: 32px;
+      }
+      header small {
+        font-size: 12px;
+      }
+      section {
+        margin: 13px 0;
+        padding: 25px 16px;
+      }
+      article button {
+        padding: 15px;
+        min-height: 154px;
+        border-radius: 21px;
+      }
+      article b {
+        font-size: 17px;
+      }
+      small {
+        font-size: 13px;
+      }
+      i {
+        width: 76px;
+        height: 76px;
+      }
+      form {
+        margin-top: 36px;
+        gap: 2px;
+      }
+      form button {
+        padding: 8px 14px;
+      }
+      aside {
+        margin: 9px 4px;
+      }
+      h1 {
+        text-shadow: 0 1px 10px var(--panel);
+      }
+    }
 
-<dialog><button aria-label="关闭" onclick="this.parentElement.close()">×</button><h2></h2><div id="demo"></div><p id="note"></p></dialog>
-<script>
-const $=s=>document.querySelector(s), modal=$('dialog'), input=$('input')
-const rows=[['机组资料库','机组与资料目录','产品手册 · 电气图纸 · 运维教材'],['设备部件查询','按名称或位号查找','开关 · 电机 · 传感器'],['电气回路','查看上下游关系','示意路径　电源 → 开关 → 负载'],['故障代码查询','查询告警与案例','故障名称 · 案例记录'],['操作手柄','体验中英屏显','']]
-function openDemo(i){
- $('h2').textContent=rows[i][0];$('#demo').textContent=rows[i][2];$('#note').textContent='仅演示界面，未载入真实资料。'
- if(i===4){
- $('#note').textContent='演示菜单仅用于测试交互，未连接设备。'
- $('#demo').innerHTML='<output></output><nav><button>上一页</button><button>下一页</button><button>英</button></nav>'
- let n=0,en=false;const [prev,next,lang]=$('nav').children
- function draw(){$('output').textContent=(en?'DEMO':'模拟屏显')+'    '+(n+1)+' / 3\n'+(en?['Pitch','Yaw','Temperature']:['变桨系统','偏航系统','温度'])[n];lang.textContent=en?'中':'英'}
- prev.onclick=()=>{n=(n+2)%3;draw()};next.onclick=()=>{n=(n+1)%3;draw()};lang.onclick=()=>{en=!en;draw()};draw()
- }
- modal.showModal()
-}
-rows.forEach(([name,sub],i)=>{const b=document.createElement('button');b.innerHTML='<b>'+name+'</b><small>'+sub+'</small><i style="--x:'+i*25+'%"></i>';b.onclick=()=>openDemo(i);$('article').append(b)})
-function filter(){let count=0;[...$('article').children].forEach((b,i)=>{b.hidden=!(rows[i].join('')+(i===4?'变桨偏航温度模拟':'')).includes(input.value.trim());if(!b.hidden)count++});$('#empty').hidden=count>0}
-input.oninput=filter;$('form').onsubmit=e=>{e.preventDefault();filter();input.blur()}
-function theme(dark){document.body.classList.toggle('night',dark);$('#theme').textContent=dark?'☀':'☾'}
-theme(matchMedia('(prefers-color-scheme:dark)').matches);$('#theme').onclick=()=>theme(!document.body.classList.contains('night'))
-async function check(){let start=performance.now();let s=$('#state');s.className='';s.textContent='正在检查连接';$('#retry').disabled=true
-const c=new AbortController(), timeout=setTimeout(()=>c.abort(),10000)
-try{const r=await fetch('./logo.svg?t='+Date.now(),{cache:'no-store',signal:c.signal});if(!r.ok||!(await r.text()).includes('<svg'))throw Error();s.textContent='站点连接正常 · '+Math.round(performance.now()-start)+' 毫秒';s.className='ok'}catch{s.textContent='连接失败，请刷新重试'}finally{clearTimeout(timeout);$('#retry').disabled=false}}
-$('#retry').onclick=check;check()
-</script></html>
+    #gate {
+      max-width: 100%;
+      width: 430px;
+      margin: clamp(40px, 11vh, 120px) auto 0;
+      padding: 30px;
+      background: var(--glass);
+      backdrop-filter: blur(28px);
+      text-align: center;
+    }
+    body.closed {
+      position: relative;
+      isolation: isolate;
+    }
+    body.closed:before {
+      content: '';
+      position: fixed;
+      inset: -30px;
+      z-index: -1;
+      background: url(offshore.webp) 68% center/cover;
+      filter: blur(15px);
+      opacity: 0.58;
+    }
+    #gate h1 {
+      font-size: clamp(22px, 5vw, 28px);
+      margin: 14px 0 6px;
+    }
+    #gate form {
+      border-radius: 16px;
+      padding: 13px 16px;
+      margin-top: 25px;
+      backdrop-filter: none;
+    }
+    #gate #unlock {
+      background: #006aea;
+      color: white;
+      border-radius: 16px;
+      width: 100%;
+      padding: 13px;
+      font-weight: 600;
+      margin: 14px 0;
+    }
+    #gate #unlock:disabled {
+      opacity: 0.65;
+    }
+    #gate img {
+      margin: 8px 0;
+    }
+    #gate small {
+      display: block;
+    }
+    #info {
+      margin: 6px 0;
+      font-size: 14px;
+    }
+    #info.error {
+      color: #ae231d;
+    }
+    .night #info.error {
+      color: #ffa59a;
+    }
+    #lock {
+      width: auto;
+      font-size: 15px;
+      color: var(--accent);
+      padding: 0 4px;
+    }
+    .closed aside {
+      justify-content: center;
+      gap: 16px;
+    }
+    .closed aside button {
+      margin: 0;
+    }
+    @media (max-width: 510px) {
+      #gate {
+        padding: 24px 16px;
+      }
+      header {
+        gap: 4px;
+      }
+      header small {
+        display: none;
+      }
+      article button {
+        padding: 12px;
+      }
+      article small {
+        font-size: 12px;
+      }
+    }
+  </style>
+  <body class="closed">
+    <header>
+      <img src="logo.svg" width="41" alt="" /><b>风电运维知识库</b
+      ><small>加密试用</small><button id="lock" hidden>锁定</button
+      ><button id="theme" aria-label="切换深浅模式">☾</button>
+    </header>
+    <section id="gate">
+      <img src="logo.svg" width="60" alt="" />
+      <h1>风电运维技术知识库</h1>
+      <small>加密试用 · 仅含模拟数据</small>
+      <form id="access">
+        <input
+          type="password"
+          id="pass"
+          aria-label="试用密码"
+          placeholder="输入试用密码"
+          required
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+        /><button type="button" id="show">显示</button>
+      </form>
+      <button form="access" id="unlock">解锁</button>
+      <p id="info" role="status">密码仅在本机使用，闲置 10 分钟后自动锁定。</p>
+      <noscript>请开启 JavaScript 后刷新。</noscript>
+    </section>
+    <main hidden>
+      <section>
+        <h1>风电运维技术知识库</h1>
+        <form>
+          <input
+            aria-label="搜索模块"
+            type="search"
+            placeholder="搜索试用模块"
+          /><button>搜索</button>
+        </form>
+      </section>
+      <article></article>
+      <p hidden id="empty">未找到模块，试试“手柄”或“回路”。</p>
+    </main>
+    <aside>
+      <span id="state" role="status">正在检查连接</span
+      ><button id="retry">重新检测</button>
+    </aside>
+    <dialog>
+      <button aria-label="关闭" id="close">×</button>
+      <h2></h2>
+      <div id="demo"></div>
+      <p id="note"></p>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
