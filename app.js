@@ -201,12 +201,6 @@ $('main form').onsubmit = (e) => {
   filter()
   input.blur()
 }
-function theme(dark) {
-  document.body.classList.toggle('night', dark)
-  $('#theme').textContent = dark ? '☀' : '☾'
-}
-theme(matchMedia('(prefers-color-scheme:dark)').matches)
-$('#theme').onclick = () => theme(!document.body.classList.contains('night'))
 async function check() {
   let start = performance.now()
   let s = $('#state')

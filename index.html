@@ -9,6 +9,7 @@
   /><title>风电运维知识库 · 加密试用</title
   ><link rel="icon" href="logo.svg" />
   <style>
+    :root {color-scheme: only light;}
     * {
       box-sizing: border-box;
     }
@@ -30,16 +31,6 @@
       width: min(94%, 1100px);
       min-height: 100vh;
       padding: 16px 0 36px;
-    }
-    body.night {
-      --ink: #eef7ff;
-      --sub: #b6cce5;
-      --glass: #152c47ce;
-      --edge: #ffffff31;
-      --accent: #8ecaff;
-      --panel: #122539;
-      background: radial-gradient(ellipse at top right, #174875, #081727 70%)
-        fixed;
     }
     button,
     input {
@@ -99,11 +90,6 @@
       padding: clamp(22px, 5vw, 55px);
       background:
         linear-gradient(90deg, var(--panel), transparent 95%),
-        url(offshore.webp) 65% center/cover;
-    }
-    .night section {
-      background:
-        linear-gradient(90deg, #0a213b, #0b2545aa 55%, #081e3930),
         url(offshore.webp) 65% center/cover;
     }
     h1 {
@@ -330,9 +316,6 @@
     #info.error {
       color: #ae231d;
     }
-    .night #info.error {
-      color: #ffa59a;
-    }
     #lock {
       width: auto;
       font-size: 15px;
@@ -368,7 +351,7 @@
     <header>
       <img src="logo.svg" width="41" alt="" /><b>风电运维知识库</b
       ><small>加密试用</small><button id="lock" hidden>锁定</button
-      ><button id="theme" aria-label="切换深浅模式">☾</button>
+      >
     </header>
     <section id="gate">
       <img src="logo.svg" width="60" alt="" />
@@ -414,6 +397,6 @@
       <div id="demo"></div>
       <p id="note"></p>
     </dialog>
-    <script src="app.js"></script>
+    <script src="app.js?v=3"></script>
   </body>
 </html>
