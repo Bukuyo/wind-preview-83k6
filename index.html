@@ -1,402 +1,423 @@
-<!doctype html>
-<html lang="zh-CN">
-  <meta charset="UTF-8" /><meta
-    http-equiv="Content-Security-Policy"
-    content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
-  /><meta name="robots" content="noindex,nofollow" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  /><title>风电运维知识库 · 加密试用</title
-  ><link rel="icon" href="logo.svg" />
-  <style>
-    :root {color-scheme: only light;}
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      --ink: #102747;
-      --sub: #3c5977;
-      --glass: #ffffffa6;
-      --edge: #ffffffed;
-      --accent: #0564d8;
-      --panel: #edf6ff;
-      background:
-        radial-gradient(ellipse at top right, #7ebdee, transparent 70%),
-        linear-gradient(115deg, #eff8ff, #cce6fb) fixed;
-      color: var(--ink);
-      font:
-        16px/1.5 system-ui,
-        sans-serif;
-      margin: 0 auto;
-      width: min(94%, 1100px);
-      min-height: 100vh;
-      padding: 16px 0 36px;
-    }
-    button,
-    input {
-      font: inherit;
-      color: inherit;
-      background: none;
-      border: 0;
-      min-width: 0;
-    }
-    button,
-    summary {
-      cursor: pointer;
-    }
-    button:active {
-      transform: scale(0.975);
-    }
-    header,
-    section,
-    article button,
-    dialog,
-    form {
-      background: var(--glass);
-      border: 1px solid var(--edge);
-      box-shadow:
-        0 9px 26px #14386410,
-        inset 0 1px 1px var(--edge);
-      border-radius: 25px;
-    }
-    header,
-    form,
-    aside,
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    header {
-      padding: 8px 18px;
-      border-radius: 60px;
-      font-size: 20px;
-    }
-    header b {
-      margin-right: auto;
-    }
-    header button {
-      width: 40px;
-      height: 40px;
-      font-size: 23px;
-    }
-    small,
-    p {
-      color: var(--sub);
-      font-size: 15px;
-    }
-    section {
-      margin: 18px 0;
-      padding: clamp(22px, 5vw, 55px);
-      background:
-        linear-gradient(90deg, var(--panel), transparent 95%),
-        url(offshore.webp) 65% center/cover;
-    }
-    h1 {
-      font-size: clamp(23px, 4.3vw, 46px);
-      margin: 8px 0 24px;
-    }
-    form {
-      max-width: 555px;
-      padding: 6px 6px 6px 15px;
-      border-radius: 50px;
-      backdrop-filter: blur(20px);
-    }
-    input {
-      flex: 1;
-    }
-    input::placeholder {
-      color: var(--sub);
-      opacity: 0.75;
-    }
-    form button,
-    nav button {
-      border-radius: 30px;
-      padding: 8px 20px;
-      background: #006aea;
-      color: white;
-      font-weight: 600;
-    }
-    article {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    article button {
-      position: relative;
-      min-height: 165px;
-      text-align: left;
-      padding: 23px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      transition: 0.18s;
-    }
-    article button:hover {
-      border-color: var(--accent);
-    }
-    article b {
-      font-size: 21px;
-    }
-    i {
-      position: absolute;
-      background: url(categories.webp) no-repeat var(--x) center/500% 100%;
-      width: 100px;
-      height: 100px;
-      right: 12px;
-      bottom: 5px;
-      filter: drop-shadow(0 6px 7px #174b831c);
-    }
-    aside {
-      margin: 20px 4px;
-      color: var(--sub);
-      font-size: 14px;
-    }
-    aside button {
-      margin-left: auto;
-      color: var(--accent);
-      padding: 10px 0;
-    }
-    aside span:before {
-      content: '';
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      margin-right: 7px;
-      border-radius: 50%;
-      background: #8295a6;
-    }
-    aside span.ok:before {
-      background: #0ab479;
-    }
-    dialog {
-      width: min(92%, 425px);
-      background: var(--panel);
-      padding: 24px;
-      color: inherit;
-    }
-    dialog::backdrop {
-      background: #071a3966;
-      backdrop-filter: blur(7px);
-    }
-    dialog h2 {
-      margin: 2px 0 15px;
-    }
-    dialog > button {
-      float: right;
-      font-size: 23px;
-    }
-    output {
-      display: block;
-      background: #c6e9db;
-      color: #093b36;
-      border: 9px solid #233851;
-      border-radius: 16px;
-      padding: 15px;
-      font: 18px/2 monospace;
-      white-space: pre-line;
-    }
-    nav {
-      margin-top: 14px;
-      justify-content: center;
-    }
-    nav button {
-      padding: 10px 16px;
-    }
-    button[aria-pressed='true'] {
-      background: #043d91;
-    }
-    [hidden] {
-      display: none;
-    }
-    @media (max-width: 800px) {
-      article {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
+<!doctype html><html lang="zh-CN"><head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; connect-src data:; img-src data: blob: 'self'; frame-src blob:; worker-src 'self'; manifest-src 'self'; object-src blob:; base-uri 'none'; form-action 'none'">
+<link rel="apple-touch-icon" href="./icon-180.png"><title>风电运维知识库</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./logo.svg">
+<style id="cover">:root{font:16px system-ui;color-scheme:only light}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top right,#1487fe48,transparent 70%),Canvas}form{width:min(82vw,360px);padding:clamp(18px,5vw,36px);border-radius:30px;background:#afcbf322;border:1px solid #86baff4a;box-shadow:0 22px 68px #134aa41b}h1{font-size:24px;margin:8px 0 20px}small{font-weight:600;color:#1254a7}input,button{display:block;background:Canvas;border:1px solid #91a5ba88;border-radius:14px;width:100%;padding:14px;margin:10px 0;box-sizing:border-box;font:inherit}button{cursor:pointer;color:white;background:#0764d8;font-weight:bold}button:disabled{opacity:.6}p{font-size:14px;line-height:1.6}summary{padding:10px 0}#status{color:#18437a}
+body{color:#112541;background:linear-gradient(145deg,#f3fbff,#b7ddff)}
+form{background:#ffffffb8;color:#153356;border-color:white}
+small{display:block;text-align:center}h1{text-align:center}
+#store{margin:0 0 16px;font-weight:600;color:#1254a7}
+#choose{margin-bottom:16px;padding:4px 14px;color:#1554a3;background:#def0ffa6;border-radius:16px}
+input{min-width:0;width:100%}button{background:#0069df}#cache{margin-bottom:0}
+</style></head>
+<body><form id="gate"><small><img src="./logo.svg" width="52" height="52" alt=""><br>个人版 · 本机加密存储</small><h1>风电运维知识库</h1>
+<p hidden id="guide" style="background:#1677ef18;padding:12px;border-radius:14px"></p><div id="store">检查本机资料…</div><details id="choose" open><summary>选择资料包</summary><input aria-label="选择资料包" type="file" id="pack"><p>选择手机中的「资料.wind」。资料和密码仅在本机处理。</p></details>
+<label>解锁密码<input type="password" required autocomplete="current-password" id="password" placeholder="输入资料包密码"></label>
+<button id="open" disabled>解锁</button><p role="status" id="status"></p><p id="cache" style="font-size:12px;opacity:.75">正在缓存离线入口…</p></form>
+<div id="root"></div><dialog id="connection"><button>重新连接</button></dialog>
+<script type="module">
+const pub={"kty":"EC","crv":"P-256","x":"o2SltezDkk_9SVv5uatSOXCVfX0rNrh-NmOrcFtcr0c","y":"TZ5UGOPTZ-M5P1a6Z78FP9pZwwwMSI6OM3FZLeffClU"}
+async function activate({
+  index,
+  get,
+  derive,
+  decrypt,
+  access,
+  context,
+  hosted = false,
+}) {
+  const enc = new TextEncoder(),
+    dec = new TextDecoder()
+  tell('打开知识库…')
+  const casesKey = await derive(enc.encode('wind-local-cases-v1:' + context))
+  const crypt = async (name, data) => {
+    const iv = crypto.getRandomValues(new Uint8Array(12))
+    return new Blob([
+      iv,
+      await crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv, additionalData: enc.encode(name) },
+        casesKey,
+        data,
+      ),
+    ]).arrayBuffer()
+  }
+  const cases = async (path, data) => {
+    const url = new URL(path, 'https://offline.invalid/')
+    const alarm = url.searchParams.get('alarm')
+    if (url.pathname === '/files') {
+      const keys = await access('cases', 'readonly', (s) => s.getAllKeys())
+      const list = []
+      for (const id of keys.reverse()) {
+        if (typeof id !== 'number') continue
+        const item = await access('cases', 'readonly', (s) =>
+          s.get('meta:' + id),
+        )
+        if (!item) continue
+        const meta = JSON.parse(
+          dec.decode(await decrypt(casesKey, 'meta', new Uint8Array(item))),
+        )
+        if (!alarm || meta.alarm === alarm) list.push({ ...meta, id })
       }
-      header {
-        font-size: 17px;
-        padding: 5px 10px;
-        gap: 6px;
-      }
-      header img {
-        width: 32px;
-      }
-      header small {
-        font-size: 12px;
-      }
-      section {
-        margin: 13px 0;
-        padding: 25px 16px;
-      }
-      article button {
-        padding: 15px;
-        min-height: 154px;
-        border-radius: 21px;
-      }
-      article b {
-        font-size: 17px;
-      }
-      small {
-        font-size: 13px;
-      }
-      i {
-        width: 76px;
-        height: 76px;
-      }
-      form {
-        margin-top: 36px;
-        gap: 2px;
-      }
-      form button {
-        padding: 8px 14px;
-      }
-      aside {
-        margin: 9px 4px;
-      }
-      h1 {
-        text-shadow: 0 1px 10px var(--panel);
-      }
+      return list
     }
+    if (url.pathname === '/upload') {
+      if (!data.size || data.size > 20 * 1024 * 1024)
+        throw Error('单个文件不能超过 20 MB')
+      const meta = await crypt(
+        'meta',
+        enc.encode(
+          JSON.stringify({
+            alarm,
+            name: data.name,
+            size: data.size,
+            created: Date.now(),
+            author: '本机',
+            status: 'approved',
+          }),
+        ),
+      )
+      const body = await crypt('file', await data.arrayBuffer())
+      return access('cases', 'readwrite', (s) => {
+        const r = s.add(body)
+        r.onsuccess = () => s.put(meta, 'meta:' + r.result)
+      })
+    }
+    if (path === 'delete')
+      return access('cases', 'readwrite', (s) => {
+        s.delete(data.id)
+        s.delete('meta:' + data.id)
+      })
+    throw Error('离线模式不支持此操作')
+  }
+  async function download(id) {
+    const meta = (await cases('files')).find((x) => x.id === id)
+    const file = await access('cases', 'readonly', (s) => s.get(id))
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(
+      new Blob([await decrypt(casesKey, 'file', new Uint8Array(file))], {
+        type: 'application/octet-stream',
+      }),
+    )
+    a.download = meta.name
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000)
+  }
+  const files = {}
+  const names = hosted
+    ? []
+    : Object.keys(index.files).filter((n) => n.startsWith('screens/'))
+  for (let i = 0; i < names.length; i += 8)
+    await Promise.all(
+      names
+        .slice(i, i + 8)
+        .map(
+          async (name) =>
+            (files[name] = URL.createObjectURL(
+              new Blob([await get(name)], { type: 'image/webp' }),
+            )),
+        ),
+    )
+  const lock = () => {
+    document.body.replaceChildren()
+    location.reload()
+  }
+  window.windLocal = {
+    hosted,
+    version: index.version,
+    files,
+    read: async (name) => new Response(await get(name)),
+    cases,
+    download,
+    lock,
+  }
+  document.addEventListener(
+    'click',
+    (e) => {
+      const link = e.target.closest('a[target="_blank"]')
+      if (link && link.getAttribute('href')?.startsWith('#'))
+        link.removeAttribute('target')
+    },
+    true,
+  )
+  const idle = hosted ? 600000 : 900000
+  let last = Date.now()
+  const check = () => {
+    if (Date.now() - last >= idle) lock()
+  }
+  for (const action of ['pointerdown', 'keydown', 'scroll'])
+    document.addEventListener(
+      action,
+      () => {
+        check()
+        last = Date.now()
+      },
+      { passive: true },
+    )
+  document.addEventListener('visibilitychange', check)
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) lock()
+  })
+  setInterval(check, 15000)
+  const style = document.createElement('style')
+  style.textContent = dec.decode(await get('app.css'))
+  const module = URL.createObjectURL(
+    new Blob([await get('app.js')], { type: 'text/javascript' }),
+  )
+  if (hosted) document.body.removeAttribute('class')
+  el('cover').remove()
+  el('gate').remove()
+  document.head.append(style)
+  await import(module)
+}
 
-    #gate {
-      max-width: 100%;
-      width: 430px;
-      margin: clamp(40px, 11vh, 120px) auto 0;
-      padding: 30px;
-      background: var(--glass);
-      backdrop-filter: blur(28px);
-      text-align: center;
+const el = (id) => document.getElementById(id)
+const tell = (t) => (el('status').textContent = t)
+const size = 4 * 1024 * 1024,
+  enc = new TextEncoder(),
+  dec = new TextDecoder()
+const sha = async (data) =>
+  Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', data)), (n) =>
+    n.toString(16).padStart(2, '0'),
+  ).join('')
+const bytes = async (blob, a, b) =>
+  new Uint8Array(await blob.slice(a, b).arrayBuffer())
+// IPA builds set this to the length of the encrypted bundle at packaging time.
+const bundledSize = /*IOS_SIZE*/ 0
+async function bundleReader() {
+  const bridge = window.webkit?.messageHandlers?.wind
+  if (!bridge) throw Error('无法读取内置资料，请重新启动应用')
+  const blockSize = 524288
+  const cache = new Map()
+  function block(start) {
+    if (!cache.has(start)) {
+      if (cache.size >= 6) cache.delete(cache.keys().next().value)
+      const count = Math.min(blockSize, bundledSize - start)
+      cache.set(start, bridge.postMessage([start, count]).then((encoded) => {
+        const str = atob(encoded)
+        if (str.length !== count) throw Error('资料读取不完整')
+        const data = new Uint8Array(count)
+        for (let i = 0; i < count; i++) data[i] = str.charCodeAt(i)
+        return data
+      }))
     }
-    body.closed {
-      position: relative;
-      isolation: isolate;
+    return cache.get(start)
+  }
+  return async (a, b) => {
+    if (a < 0 || b > bundledSize || a >= b) throw Error('资料范围错误')
+    const result = new Uint8Array(b - a)
+    for (let i = a; i < b;) {
+      const start = i - (i % blockSize)
+      const end = Math.min(start + blockSize, b)
+      result.set((await block(start)).subarray(i - start, end - start), i - a)
+      i = end
     }
-    body.closed:before {
-      content: '';
-      position: fixed;
-      inset: -30px;
-      z-index: -1;
-      background: url(offshore.webp) 68% center/cover;
-      filter: blur(15px);
-      opacity: 0.58;
+    return result
+  }
+}
+let db, current
+function access(store, mode, op) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(store, mode),
+      req = op(tx.objectStore(store))
+    tx.oncomplete = () => resolve(req?.result)
+    tx.onabort = () => reject(tx.error || Error('存储失败'))
+  })
+}
+const read = (k) => access('packs', 'readonly', (s) => s.get(k))
+const put = (k, v) => access('packs', 'readwrite', (s) => s.put(v, k))
+async function init() {
+  if (
+    !crypto.subtle ||
+    location.origin !== 'https://bukuyo.github.io' && !['localhost','127.0.0.1'].includes(location.hostname)
+  )
+    throw Error('请从正式网址打开离线入口。')
+  db = await new Promise((resolve, reject) => {
+    const req = indexedDB.open('wind-local-v1', 1)
+    req.onupgradeneeded = () => {
+      req.result.createObjectStore('packs')
+      req.result.createObjectStore('cases', { autoIncrement: true })
     }
-    #gate h1 {
-      font-size: clamp(22px, 5vw, 28px);
-      margin: 14px 0 6px;
+    req.onsuccess = () => resolve(req.result)
+    req.onerror = () => reject(req.error)
+  })
+  if (bundledSize) {
+    el('store').textContent = '已内置加密资料 · 可离线使用'
+    el('choose').hidden = true
+    el('open').disabled = false
+    return
+  }
+  current = await read('active')
+  if(!current && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches){
+    el('guide').hidden=false
+    el('guide').textContent=/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)
+      ? '建议先在 Safari 中点「共享」→「添加到主屏幕」，再从桌面图标打开并导入资料。'
+      : '手机上建议先从浏览器菜单添加到主屏幕，再从桌面打开并导入资料。'
+  }
+  el('store').textContent = current
+    ? '本机版本 ' + current.version
+    : '尚未导入资料'
+  el('choose').open = !current
+  if (current) el('choose').querySelector('summary').textContent = '更新资料包'
+  el('open').disabled = false
+  if (location.protocol !== 'file:' && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      el('cache').textContent = '入口未缓存，请联网刷新后再试。'
+    })
+    navigator.serviceWorker.ready.then(() => {
+      el('cache').textContent = '入口已缓存 · 请保留资料包备份'
+    })
+  }
+}
+init().catch((e) =>
+  tell('无法初始化本地存储，请使用普通浏览模式。' + e.message),
+)
+async function save(blob, version) {
+  const id = crypto.randomUUID(),
+    count = Math.ceil(blob.size / size)
+  for (let i = 0; i < count; i++) {
+    tell('保存到本机 ' + Math.floor((i / count) * 100) + '%')
+    await put(id + i, await blob.slice(i * size, (i + 1) * size).arrayBuffer())
+  }
+  await put('active', { id, version, count })
+}
+async function prune() {
+  const keys = await access('packs', 'readonly', (s) => s.getAllKeys())
+  const active = await read('active')
+  await access('packs', 'readwrite', (s) => {
+    for (const k of keys)
+      if (k !== 'active' && !k.startsWith(active?.id ?? '!')) s.delete(k)
+  })
+}
+async function unlock() {
+  const file = bundledSize ? null : el('pack').files[0]
+  if (!bundledSize && !file && !current) throw Error('请先选择资料.wind')
+  const password = el('password').value
+  el('password').value = ''
+  tell('正在验证密码和资料签名…')
+  const chunk = bundledSize ? await bundleReader() : async (a, b) => {
+    if (file) return bytes(file, a, b)
+    const parts = []
+    for (let i = Math.floor(a / size); i < Math.ceil(b / size); i++) {
+      const block = await read(current.id + i)
+      if (!block) throw Error('资料缺失，请重新导入')
+      parts.push(block)
     }
-    #gate form {
-      border-radius: 16px;
-      padding: 13px 16px;
-      margin-top: 25px;
-      backdrop-filter: none;
-    }
-    #gate #unlock {
-      background: #006aea;
-      color: white;
-      border-radius: 16px;
-      width: 100%;
-      padding: 13px;
-      font-weight: 600;
-      margin: 14px 0;
-    }
-    #gate #unlock:disabled {
-      opacity: 0.65;
-    }
-    #gate img {
-      margin: 8px 0;
-    }
-    #gate small {
-      display: block;
-    }
-    #info {
-      margin: 6px 0;
-      font-size: 14px;
-    }
-    #info.error {
-      color: #ae231d;
-    }
-    #lock {
-      width: auto;
-      font-size: 15px;
-      color: var(--accent);
-      padding: 0 4px;
-    }
-    .closed aside {
-      justify-content: center;
-      gap: 16px;
-    }
-    .closed aside button {
-      margin: 0;
-    }
-    @media (max-width: 510px) {
-      #gate {
-        padding: 24px 16px;
+    return bytes(new Blob(parts), a % size, (a % size) + b - a)
+  }
+  const length = bundledSize || (file
+    ? file.size
+    : (current.count - 1) * size +
+      (await read(current.id + (current.count - 1))).byteLength)
+  if (length < 90) throw Error('请选择完整的资料包')
+  const tail = await chunk(length - 90, length)
+  const offset = length - 90 - new DataView(tail.buffer).getUint32(16, true)
+  if (
+    offset <= 0 ||
+    length - offset > 1024 * 1024 ||
+    dec.decode(tail.slice(20, 26)) !== 'WIND01'
+  )
+    throw Error('无法识别资料格式')
+  const trailer = await chunk(offset, length - 64)
+  const signing = await crypto.subtle.importKey(
+    'jwk',
+    pub,
+    { name: 'ECDSA', namedCurve: 'P-256' },
+    false,
+    ['verify'],
+  )
+  if (
+    !(await crypto.subtle.verify(
+      { name: 'ECDSA', hash: 'SHA-256' },
+      signing,
+      tail.slice(26),
+      trailer,
+    ))
+  )
+    throw Error('资料包签名不符，已拒绝导入')
+  const master = await crypto.subtle.importKey(
+    'raw',
+    enc.encode(password),
+    'PBKDF2',
+    false,
+    ['deriveKey'],
+  )
+  const derive = (salt) =>
+    crypto.subtle.deriveKey(
+      { name: 'PBKDF2', hash: 'SHA-256', iterations: 600000, salt },
+      master,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['encrypt', 'decrypt'],
+    )
+  const key = await derive(tail.slice(0, 16))
+  const decrypt = (key, name, data) =>
+    crypto.subtle.decrypt(
+      {
+        name: 'AES-GCM',
+        iv: data.slice(0, 12),
+        additionalData: enc.encode(name),
+      },
+      key,
+      data.slice(12),
+    )
+  const index = JSON.parse(
+    dec.decode(
+      await decrypt(key, 'index', trailer.slice(0, -26)).catch(() => {
+        throw Error('离线密码不正确，请重试')
+      }),
+    ),
+  )
+  async function get(name) {
+    const [pos, n, hash] = index.files[name]
+    const raw = await chunk(pos, pos + n)
+    if ((await sha(raw)) !== hash)
+      throw Error('资料损坏，请重新导入完整的资料包')
+    return decrypt(key, name, raw)
+  }
+  if (file) {
+    const install = async () => {
+      await prune()
+      const entries = Object.entries(index.files)
+      let i = 0,
+        pos = 0
+      for (const [, [start, n, hash]] of entries) {
+        if (
+          start !== pos ||
+          (await sha(await chunk(start, start + n))) !== hash
+        )
+          throw Error('资料不完整，已保留原版')
+        pos += n
+        if (++i % 30 === 0 || n > size)
+          tell('校验资料 ' + Math.floor((pos / offset) * 100) + '%')
       }
-      header {
-        gap: 4px;
-      }
-      header small {
-        display: none;
-      }
-      article button {
-        padding: 12px;
-      }
-      article small {
-        font-size: 12px;
-      }
+      if (pos !== offset) throw Error('文件长度不符')
+      await navigator.storage?.persist?.().catch(() => false)
+      await save(file, index.version)
+      await prune()
     }
-  </style>
-  <body class="closed">
-    <header>
-      <img src="logo.svg" width="41" alt="" /><b>风电运维知识库</b
-      ><small>加密试用</small><button id="lock" hidden>锁定</button
-      >
-    </header>
-    <section id="gate">
-      <img src="logo.svg" width="60" alt="" />
-      <h1>风电运维技术知识库</h1>
-      <small>加密试用 · 仅含模拟数据</small>
-      <form id="access">
-        <input
-          type="password"
-          id="pass"
-          aria-label="试用密码"
-          placeholder="输入试用密码"
-          required
-          autocomplete="off"
-          autocapitalize="off"
-          spellcheck="false"
-        /><button type="button" id="show">显示</button>
-      </form>
-      <button form="access" id="unlock">解锁</button>
-      <p id="info" role="status">密码仅在本机使用，闲置 10 分钟后自动锁定。</p>
-      <noscript>请开启 JavaScript 后刷新。</noscript>
-    </section>
-    <main hidden>
-      <section>
-        <h1>风电运维技术知识库</h1>
-        <form>
-          <input
-            aria-label="搜索模块"
-            type="search"
-            placeholder="搜索试用模块"
-          /><button>搜索</button>
-        </form>
-      </section>
-      <article></article>
-      <p hidden id="empty">未找到模块，试试“手柄”或“回路”。</p>
-    </main>
-    <aside>
-      <span id="state" role="status">正在检查连接</span
-      ><button id="retry">重新检测</button>
-    </aside>
-    <dialog>
-      <button aria-label="关闭" id="close">×</button>
-      <h2></h2>
-      <div id="demo"></div>
-      <p id="note"></p>
-    </dialog>
-    <script src="app.js?v=3"></script>
-  </body>
-</html>
+    if (navigator.locks)
+      await navigator.locks.request('wind-pack-write', install)
+    else await install()
+  }
+  await activate({index, get, derive, decrypt, access, context: pub.x})
+}
+el('gate').onsubmit = async (e) => {
+  e.preventDefault()
+  el('open').disabled = true
+  try {
+    await unlock()
+  } catch (error) {
+    if (!el('gate')) {
+      el('root').textContent = '加载失败，请重新打开。'
+      return
+    }
+    tell(
+      error.name === 'QuotaExceededError'
+        ? '本机空间不足，请释放空间后重试。'
+        : error.message,
+    )
+    el('open').disabled = false
+  }
+}
+
+</script></body></html>
