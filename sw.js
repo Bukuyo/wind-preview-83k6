@@ -1,4 +1,4 @@
-const digest = 'e12f1b9715b4a0c37e7b8ee15f0ed0633d69197a82e1dbae0e3756bb69231c16'
+const digest = '0d85058c108ba1fc07d8aaf42f4dbd8b2ebf385a515b3229667625f8c0aea5df'
 const cacheName = 'wind-split-' + digest
 const url = (path) => new URL(path, self.registration.scope).href
 const entry = url('./')
